@@ -1,6 +1,6 @@
 # CPPS AI Pricing Exception & Margin-Guardrail Triage Agent
 
-A governance-first proof-of-concept (PoC) demonstrating how **Caterpillar's Parts Pricing System (CPPS)**—targeting its **February 15, 2027 (Program 668)** launch—can evolve from a flat manual exception queue into an **auditable, AI-assisted pricing triage workflow**.
+A governance-first proof-of-concept (PoC) demonstrating how Parts Pricing System (PPS)**—targeting its **February 15, 2027 (Program 668)** launch—can evolve from a flat manual exception queue into an **auditable, AI-assisted pricing triage workflow**.
 
 Built on **TypeScript**, **Zod**, **RuvStack** (`ruvector`, `@ruvector/rvf`), and the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*).
 
