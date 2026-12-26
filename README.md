@@ -4,6 +4,16 @@ A governance-first proof-of-concept (PoC) demonstrating how **Caterpillar's Part
 
 Built on **TypeScript**, **Zod**, **RuvStack** (`ruvector`, `@ruvector/rvf`), and the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*).
 
+## The 4D AI Fluency Framework in Practice
+
+Rather than treating AI as a black box, every file in this PoC maps directly to one of the four pillars of the **4D Framework** and is verified by **`tests/prdqa.test.ts`** (`8/8` passing):
+
+| 4D Pillar | Architectural Role | Implementation | Verified By |
+| :--- | :--- | :--- | :--- |
+| **Delegation** | Separates deterministic math & hard policy circuit-breakers from probabilistic AI | `src/engine/guardrails.ts` (`calculateNetMarginPct`, `GPP-POL-01`–`05` precedence) | `DEL-01`, `DEL-02`, `DEL-03` |
+| **Description** | Enforces strict input/output contracts so no LLM can invent fields or policy IDs | Zod schemas (`PricingExceptionSchema`, `TriageDecisionSchema`) + 50-SKU golden dataset | `DES-01` |
+| **Discernment** | Defends against prompt injection and escalates missing-benchmark edge cases | Numeric-only rule gating + `null` competitor index check (`GPP-POL-04`) | `DSC-01`, `DSC-02` |
+| **Diligence** | Seals every decision in a tamper-evident audit trail with mandatory override reasons | `src/audit/rvf_logger.ts` (`RvfWitnessLogger` SHA-256 chain + `OverrideReasonCodeSchema`) | `DIL-01`, `DIL-02`, `DIL-03` |
 ---
 
 ## Architecture Overview
