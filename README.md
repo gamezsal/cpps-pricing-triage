@@ -1,4 +1,4 @@
-# CPPS AI Pricing Exception & Margin-Guardrail Triage Agent
+# PPS AI Pricing Exception & Margin-Guardrail Triage Agent
 
 A governance-first proof-of-concept (PoC) demonstrating how Parts Pricing System (PPS)launch—can evolve from a flat manual exception queue into an **auditable, AI-assisted pricing triage workflow**.
 
