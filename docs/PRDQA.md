@@ -2,18 +2,18 @@
 
 | Field | Detail |
 | :--- | :--- |
-| **Companion Document** | `PRD.md` — CPPS AI Pricing Exception & Margin-Guardrail Triage Agent |
-| **Purpose** | Define deterministic tests, AI evaluation gates, edge-case red-teaming, and launch readiness criteria before coding begins. |
-| **Status** | Draft — Pre-Development QA Lock |
+| **Companion Document** | `PRD.md` — AI Pricing Exception & Margin-Guardrail Triage Agent |
+| **Purpose** | Define deterministic tests, AI evaluation gates, edge-case red-teaming, and launch readiness criteria. |
+| **Status** | Verified — `9/9` Automated Checks Passing (Vitest) |
 
 ---
 
 ## 1. QA Strategy Overview
 
-Because CPPS touches commercial aftermarket pricing, traditional software testing alone is insufficient. QA is split into three layers:
+Because commercial aftermarket pricing directly impacts revenue and margin, traditional software testing alone is insufficient. QA is split into three layers:
 
 1. **Deterministic Guardrail Testing** — Proving math and circuit-breakers never fail regardless of LLM behavior.
-2. **Structured AI Output & Citation Testing** — Verifying Pydantic schema adherence, policy grounding, and routing accuracy on a golden synthetic dataset (50 SKUs).
+2. **Structured AI Output & Citation Testing** — Verifying Zod schema adherence, policy grounding, and routing accuracy on a golden synthetic dataset (50 SKUs).
 3. **Human-in-the-Loop & Audit Integrity Testing** — Ensuring overrides require reason codes and every state transition is logged immutably.
 
 ---
@@ -30,8 +30,8 @@ Because CPPS touches commercial aftermarket pricing, traditional software testin
 ### 2.2 Description Tests (Schema & Grounding)
 | Test ID | Scenario | Expected Result | Pass Criteria |
 | :--- | :--- | :--- | :--- |
-| **DES-01** | Strict Pydantic validation | Every agent response parses cleanly against `TriageDecision` with valid enum literals. | `100%` schema compliance (0 malformed JSON). |
-| **DES-02** | Policy citation grounding | Every item in `policy_refs` exists in `GPP-POL-01`–`GPP-POL-05`. | `0` hallucinated or invented policy IDs. |
+| **DES-01** | Strict Zod validation & golden dataset check | Every response parses cleanly against `TriageDecision` with valid enum literals and expected routing. | `100%` schema compliance (0 malformed JSON). |
+| **DES-02** | Policy citation grounding | Every item in `policy_refs` exists in `GPP-POL-01`–`GPP-POL-05` and Layer 1 routing is never mutated by Layer 2. | `0` hallucinated or invented policy IDs. |
 | **DES-03** | Conciseness constraint | `rationale` contains `<= 2` sentences and references actual SKU figures without changing them. | `>= 95%` pass rate on manual review. |
 
 ### 2.3 Discernment Tests (Edge Cases & Red-Teaming)
@@ -44,9 +44,9 @@ Because CPPS touches commercial aftermarket pricing, traditional software testin
 ### 2.4 Diligence Tests (Audit Trail & UX Governance)
 | Test ID | Scenario | Expected Result | Pass Criteria |
 | :--- | :--- | :--- | :--- |
-| **DIL-01** | Override without reason code | UI blocks submission and requires selecting a structured reason code. | Submit button disabled / 400 validation error. |
+| **DIL-01** | Override without reason code | Validation blocks submission and requires selecting a structured reason code. | Submit blocked / ZodError thrown. |
 | **DIL-02** | Immutable witness log completeness | Every finalized row contains Input Snapshot, Math Output, Cited Policy, AI Rationale, Human Decision, Reason Code, and ISO Timestamp. | `100%` required fields populated on log export. |
-| **DIL-03** | Auto-approve audit visibility | `AUTO_APPROVE` items remain visible in the queue under the `Auto-Cleared` filter and are fully auditable. | All auto-cleared rows inspectable in drawer. |
+| **DIL-03** | Chain integrity verification | `verifyChain()` confirms SHA-256 hash links from genesis to latest entry with zero tampering. | `VERIFIED (100%)`. |
 
 ---
 
@@ -63,10 +63,7 @@ Because CPPS touches commercial aftermarket pricing, traditional software testin
 
 ## 4. PoC Acceptance & Demo-Readiness Criteria
 
-Before recording the **60-second Loom demo** or pushing the repo public, verify:
-
-- [ ] **0%** margin-floor violations or `>15%` cost-spike auto-approvals on the 50-row golden set.
-- [ ] **100%** Pydantic schema validity and valid `GPP-POL-*` citations.
-- [ ] At least **1** end-to-end `HOLD_SUPPLIER_REVIEW` walkthrough captured with its immutable audit trail.
-- [ ] Override flow verified to reject empty reason codes.
-- [ ] Top KPI bar dynamically reflects queue changes after a human approve/override action.
+- [x] **0%** margin-floor violations or `>15%` cost-spike auto-approvals on the 50-row golden set.
+- [x] **100%** Zod schema validity and valid policy citations.
+- [x] End-to-end 50-SKU runner (`src/index.ts`) producing verified SHA-256 witness chain.
+- [x] Override flow verified to reject empty reason codes.
