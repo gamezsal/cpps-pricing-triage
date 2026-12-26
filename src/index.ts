@@ -6,7 +6,7 @@ import { runTriageAgent } from "./engine/triage_agent";
 import { RvfWitnessLogger } from "./audit/rvf_logger";
 
 // =============================================================================
-// 1. DATA LOADER (Helios / Snowflake Feed Simulation)
+// 1. DATA LOADER (Upstream Pricing Feed Simulation)
 // Reads the 50-SKU golden dataset from data/synthetic_cpps_exceptions.csv
 // =============================================================================
 

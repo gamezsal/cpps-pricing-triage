@@ -11,7 +11,7 @@ import {
 // =============================================================================
 // 1. POLICY CORPUS LOADER (4D Framework: Discernment)
 // Loads GPP-POL-01 through GPP-POL-05 from data/gpp_policies.json so every
-// agent rationale is grounded strictly in approved Caterpillar policy language.
+// agent rationale is grounded strictly in approved policy language.
 // (Drop-in seam for RuVector hybrid search as the policy corpus grows.)
 // =============================================================================
 
