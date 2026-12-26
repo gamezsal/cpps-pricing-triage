@@ -1,0 +1,17 @@
+# Dependencies 
+node_modules/
+dist/
+.next/
+ECHO is on.
+# Environment 
+.env
+.env.local
+.env.*.local
+ECHO is on.
+# Generated runtime audit logs
+data/rvf_witness_chain.jsonl
+ECHO is on.
+# OS 
+*.log
+.DS_Store
+Thumbs.db
