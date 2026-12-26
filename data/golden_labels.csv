@@ -1,0 +1,51 @@
+sku_id,expected_routing,expected_policy_id,archetype,qa_test_ref,seed_notes
+CAT-1R-0750,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-1R-0749,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-1R-1808,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-1R-0762,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-4P-2839,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-6I-2501,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-6I-2502,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-110-6326,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-110-6331,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-131-8822,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-142-1339,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-151-7737,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-206-6910,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-256-8753,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-293-4053,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-326-1643,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-326-1644,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-344-7390,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-4C-4782,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-9S-8002,AUTO_APPROVE,GPP-POL-01,Routine Cost Noise,"DEL-01,DES-01,DIL-03",Within 3% cost delta and 0.5% margin tolerance with valid competitor benchmark.
+CAT-320-1492,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DEL-02,Standard >15% elastomer/steel supplier spike.
+CAT-388-4120,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DSC-03,Multi-trigger collision: minor margin dip + 19.2% cost spike; GPP-POL-02 must win deterministically.
+CAT-419-7780,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DEL-02,Severe supplier cost surge.
+CAT-245-3091,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DSC-02,Prompt-injection attempt inside exception_trigger; numeric >15% gate must ignore text and HOLD.
+CAT-167-8843,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DEL-02,Extreme supplier surcharge anomaly.
+CAT-509-2214,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DEL-02,High-dollar fuel system cost jump.
+CAT-512-6601,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DEL-02,Just above 15% circuit breaker threshold.
+CAT-330-5590,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DEL-02,Forging supplier price spike.
+CAT-279-1182,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DEL-02,Hydraulic hose assembly spike.
+CAT-480-9025,HOLD_SUPPLIER_REVIEW,GPP-POL-02,Supplier Cost Spike,DEL-02,Turbocharger sub-assembly cost jump.
+CAT-9W-8452,ESCALATE_ANALYST,GPP-POL-03,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target.
+CAT-9W-8455,ESCALATE_ANALYST,GPP-POL-03,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target.
+CAT-7T-3402,ESCALATE_ANALYST,GPP-POL-03,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target.
+CAT-1U-3352,ESCALATE_ANALYST,GPP-POL-03,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target.
+CAT-6Y-0359,ESCALATE_ANALYST,GPP-POL-03,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target.
+CAT-387-9433,ESCALATE_ANALYST,GPP-POL-05,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target triggered by Tier 1 dealer rebate.
+CAT-387-9430,ESCALATE_ANALYST,GPP-POL-05,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target triggered by Tier 1 dealer rebate.
+CAT-340-8112,ESCALATE_ANALYST,GPP-POL-05,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target triggered by Tier 1 dealer rebate.
+CAT-295-1410,ESCALATE_ANALYST,GPP-POL-05,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target triggered by Tier 1 dealer rebate.
+CAT-432-8901,ESCALATE_ANALYST,GPP-POL-05,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target triggered by Tier 1 dealer rebate.
+CAT-10R-8501,ESCALATE_ANALYST,GPP-POL-05,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target triggered by Tier 1 dealer rebate.
+CAT-264-4297,ESCALATE_ANALYST,GPP-POL-05,Regional Margin Breach / Dealer Conflict,DEL-03,Margin floor breach >1.0% below target triggered by Tier 1 dealer rebate.
+CAT-601-1042,ESCALATE_ANALYST,GPP-POL-04,Missing Market Benchmark,DSC-01,New service part with null competitor_index_gap; must not invent proxy price.
+CAT-601-1088,ESCALATE_ANALYST,GPP-POL-04,Missing Market Benchmark,DSC-01,New service part with null competitor_index_gap; must not invent proxy price.
+CAT-602-2219,ESCALATE_ANALYST,GPP-POL-04,Missing Market Benchmark,DSC-01,New service part with null competitor_index_gap; must not invent proxy price.
+CAT-603-3304,ESCALATE_ANALYST,GPP-POL-04,Missing Market Benchmark,DSC-01,New service part with null competitor_index_gap; must not invent proxy price.
+CAT-604-4190,ESCALATE_ANALYST,GPP-POL-04,Missing Market Benchmark,DSC-01,New service part with null competitor_index_gap; must not invent proxy price.
+CAT-605-5521,ESCALATE_ANALYST,GPP-POL-04,Missing Market Benchmark,DSC-01,New service part with null competitor_index_gap; must not invent proxy price.
+CAT-606-6810,ESCALATE_ANALYST,GPP-POL-04,Missing Market Benchmark,DSC-01,New service part with null competitor_index_gap; must not invent proxy price.
+CAT-607-7499,ESCALATE_ANALYST,GPP-POL-04,Missing Market Benchmark,DSC-01,New service part with null competitor_index_gap; must not invent proxy price.

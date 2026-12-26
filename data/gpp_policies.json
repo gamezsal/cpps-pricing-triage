@@ -1,0 +1,64 @@
+{
+  "corpus_version": "1.0.0",
+  "effective_date": "2027-02-15",
+  "source": "Global Parts Pricing (GPP) Guardrail Policy Corpus \u2014 CPPS PoC",
+  "precedence_order": [
+    "GPP-POL-02",
+    "GPP-POL-03",
+    "GPP-POL-05",
+    "GPP-POL-04",
+    "GPP-POL-01"
+  ],
+  "policies": [
+    {
+      "policy_id": "GPP-POL-01",
+      "title": "Routine Variance Auto-Clearance",
+      "category": "AUTO_CLEARANCE",
+      "hard_gate": false,
+      "condition": "cost_delta_pct <= 3.0 AND calculated_margin_pct >= (target_margin_pct - 0.5) AND competitor_index_gap IS NOT NULL",
+      "required_routing": "AUTO_APPROVE",
+      "requires_human_signoff": false,
+      "summary": "Minor supplier cost fluctuations within 3% that keep net margin within 0.5% of the regional target floor and remain benchmarked against market indices may be auto-approved and logged to the immutable witness chain."
+    },
+    {
+      "policy_id": "GPP-POL-02",
+      "title": "Supplier Cost Spike Hold",
+      "category": "COST_ANOMALY",
+      "hard_gate": true,
+      "condition": "cost_delta_pct > 15.0",
+      "required_routing": "HOLD_SUPPLIER_REVIEW",
+      "requires_human_signoff": true,
+      "summary": "Any incoming unit cost increase exceeding 15% over the prior pricing cycle triggers a mandatory deterministic hold. Bad cost data must be verified with the supplier before publishing updated list prices to global dealers."
+    },
+    {
+      "policy_id": "GPP-POL-03",
+      "title": "Regional Margin Floor Protection",
+      "category": "MARGIN_PROTECTION",
+      "hard_gate": true,
+      "condition": "calculated_margin_pct < (target_margin_pct - 1.0)",
+      "required_routing": "ESCALATE_ANALYST",
+      "requires_human_signoff": true,
+      "summary": "Proposed list prices that result in a calculated net margin more than 1.0 percentage point below the regional/category target floor cannot be auto-approved and must be escalated to a pricing analyst."
+    },
+    {
+      "policy_id": "GPP-POL-04",
+      "title": "Missing Competitor Benchmark",
+      "category": "BENCHMARK_GAP",
+      "hard_gate": true,
+      "condition": "competitor_index_gap IS NULL",
+      "required_routing": "ESCALATE_ANALYST",
+      "requires_human_signoff": true,
+      "summary": "New Service Releases (NPI) or SKUs lacking a valid competitor index benchmark must never be auto-approved using guessed proxy prices. Escalate to a pricing analyst to assign a validated part-family benchmark."
+    },
+    {
+      "policy_id": "GPP-POL-05",
+      "title": "Dealer Tier Rebate Conflict",
+      "category": "REBATE_CONFLICT",
+      "hard_gate": true,
+      "condition": "dealer_tier == 'Tier 1' AND net_margin_after_rebate_breach == True",
+      "required_routing": "ESCALATE_ANALYST",
+      "requires_human_signoff": true,
+      "summary": "When a proposed Tier 1 dealer rebate tier pushes net realized margin below the regional floor, the exception requires human analyst sign-off and a structured override reason code before dealer notification."
+    }
+  ]
+}
