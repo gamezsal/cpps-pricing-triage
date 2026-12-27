@@ -67,12 +67,33 @@ cpps-pricing-triage/
 
 Run the UI locally with `npx tsx src/server.ts` (`http://localhost:3000`), or watch each recorded scenario below:
 
-| Scenario | 4D Pillar | Video | What It Demonstrates |
-| :--- | :--- | :--- | :--- |
-| **1. Routine Noise Auto-Clearance** | Delegation | [Watch `01-kpi-auto-clear.webm`](./docs/demos/01-kpi-auto-clear.webm) | Opens the 50-SKU queue and executive KPI strip (`40.0%` auto-cleared), filters by **Auto-Cleared**, and inspects a `GPP-POL-01` row (`cost_delta_pct <= 3%` within margin tolerance) showing deterministic math and a 2-sentence rationale. |
-| **2. Supplier Cost Spike Hold** | Delegation | [Watch `02-supplier-cost-hold.webm`](./docs/demos/02-supplier-cost-hold.webm) | Filters by **Supplier Hold** and opens a `GPP-POL-02` row (`>15%` cost delta). Shows the `HIGH` risk badge and hard circuit-breaker forcing `HOLD_SUPPLIER_REVIEW` so anomalous cost spikes never auto-approve. |
-| **3. Missing Market Benchmark** | Discernment | [Watch `03-missing-benchmark.webm`](./docs/demos/03-missing-benchmark.webm) | Filters by **Escalate Analyst** and opens a `GPP-POL-04` row with a `NULL (NPI)` competitor index gap. Fails safely to human review instead of fabricating a proxy price. |
-| **4. HITL Override Guardrail** | Diligence | [Watch `04-hitl-override-guardrail.webm`](./docs/demos/04-hitl-override-guardrail.webm) | Attempts an **Override** with no reason code (blocked by validation), selects **`COMPETITIVE_MATCH`**, and submits. The decision seals into the SHA-256 RVF witness chain, **Audit Entries** increments, and the badge stays **`RVF CHAIN VERIFIED (100%)`**. |
+### 1. Routine Noise Auto-Clearance (*Delegation*)
+Opens the 50-SKU queue and executive KPI strip (`40.0%` auto-cleared), filters by **Auto-Cleared**, and inspects a `GPP-POL-01` row (`cost_delta_pct <= 3%` within margin tolerance) showing deterministic math and a 2-sentence rationale.
+
+<video src="./docs/demos/01-kpi-auto-clear.webm" controls width="100%">
+  <a href="./docs/demos/01-kpi-auto-clear.webm">Watch 01-kpi-auto-clear.webm</a>
+</video>
+
+### 2. Supplier Cost Spike Hold (*Delegation*)
+Filters by **Supplier Hold** and opens a `GPP-POL-02` row (`>15%` cost delta). Shows the `HIGH` risk badge and hard circuit-breaker forcing `HOLD_SUPPLIER_REVIEW` so anomalous cost spikes never auto-approve.
+
+<video src="./docs/demos/02-supplier-cost-hold.webm" controls width="100%">
+  <a href="./docs/demos/02-supplier-cost-hold.webm">Watch 02-supplier-cost-hold.webm</a>
+</video>
+
+### 3. Missing Market Benchmark (*Discernment*)
+Filters by **Escalate Analyst** and opens a `GPP-POL-04` row with a `NULL (NPI)` competitor index gap. Fails safely to human review instead of fabricating a proxy price.
+
+<video src="./docs/demos/03-missing-benchmark.webm" controls width="100%">
+  <a href="./docs/demos/03-missing-benchmark.webm">Watch 03-missing-benchmark.webm</a>
+</video>
+
+### 4. HITL Override Guardrail (*Diligence*)
+Attempts an **Override** with no reason code (blocked by validation), selects **`COMPETITIVE_MATCH`**, and submits. The decision seals into the SHA-256 RVF witness chain, **Audit Entries** increments, and the badge stays **`RVF CHAIN VERIFIED (100%)`**.
+
+<video src="./docs/demos/04-hitl-override-guardrail.webm" controls width="100%">
+  <a href="./docs/demos/04-hitl-override-guardrail.webm">Watch 04-hitl-override-guardrail.webm</a>
+</video>
 
 ### Re-recording the Demos
 To regenerate all four videos automatically via Playwright while `npx tsx src/server.ts` is running:
