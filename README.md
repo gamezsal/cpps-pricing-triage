@@ -61,3 +61,21 @@ cpps-pricing-triage/
 │   └── index.ts                      # End-to-end 50-SKU pipeline runner & KPI summary
 └── tests/
     └── prdqa.test.ts                 # 9/9 Vitest checks mapped to 4D pillars
+
+---
+## Demo Scenarios & Video Walkthroughs
+
+Run the UI locally with `npx tsx src/server.ts` (`http://localhost:3000`), or watch each recorded scenario below:
+
+| Scenario | 4D Pillar | Video | What It Demonstrates |
+| :--- | :--- | :--- | :--- |
+| **1. Routine Noise Auto-Clearance** | Delegation | [Watch `01-kpi-auto-clear.webm`](./docs/demos/01-kpi-auto-clear.webm) | Opens the 50-SKU queue and executive KPI strip (`40.0%` auto-cleared), filters by **Auto-Cleared**, and inspects a `GPP-POL-01` row (`cost_delta_pct <= 3%` within margin tolerance) showing deterministic math and a 2-sentence rationale. |
+| **2. Supplier Cost Spike Hold** | Delegation | [Watch `02-supplier-cost-hold.webm`](./docs/demos/02-supplier-cost-hold.webm) | Filters by **Supplier Hold** and opens a `GPP-POL-02` row (`>15%` cost delta). Shows the `HIGH` risk badge and hard circuit-breaker forcing `HOLD_SUPPLIER_REVIEW` so anomalous cost spikes never auto-approve. |
+| **3. Missing Market Benchmark** | Discernment | [Watch `03-missing-benchmark.webm`](./docs/demos/03-missing-benchmark.webm) | Filters by **Escalate Analyst** and opens a `GPP-POL-04` row with a `NULL (NPI)` competitor index gap. Fails safely to human review instead of fabricating a proxy price. |
+| **4. HITL Override Guardrail** | Diligence | [Watch `04-hitl-override-guardrail.webm`](./docs/demos/04-hitl-override-guardrail.webm) | Attempts an **Override** with no reason code (blocked by validation), selects **`COMPETITIVE_MATCH`**, and submits. The decision seals into the SHA-256 RVF witness chain, **Audit Entries** increments, and the badge stays **`RVF CHAIN VERIFIED (100%)`**. |
+
+### Re-recording the Demos
+To regenerate all four videos automatically via Playwright while `npx tsx src/server.ts` is running:
+
+```bash
+npx tsx scripts/record_demos.ts

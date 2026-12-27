@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing Exception Queue — 4D Guardrail Triage</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #facc15;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.15rem; letter-spacing: 0.02em; }
+    header .sub { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+    .badge.AUTO_APPROVE, .badge.LOW, .badge.APPROVE, .badge.AUTO_CLEARED { background: rgba(34,197,94,0.16); color: var(--green); }
+    .badge.ESCALATE_ANALYST, .badge.MEDIUM, .badge.PENDING_REVIEW { background: rgba(245,158,11,0.16); color: var(--amber); }
+    .badge.HOLD_SUPPLIER_REVIEW, .badge.HIGH, .badge.HOLD { background: rgba(239,68,68,0.16); color: var(--red); }
+    .badge.OVERRIDE { background: rgba(250,204,21,0.18); color: var(--accent); }
+    .container { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filters button { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.82rem; }
+    .filters button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 700; }
+    .table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: var(--panel-hover); }
+    /* Right-side drawer */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; justify-content: flex-end; z-index: 50; }
+    .overlay.open { display: flex; }
+    .drawer { width: min(460px, 100%); background: var(--panel); height: 100%; padding: 22px; overflow-y: auto; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 16px; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: start; }
+    .close-btn { background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+    .card { background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .card h3 { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.85rem; }
+    .rationale { font-size: 0.88rem; line-height: 1.5; }
+    select, input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 0.85rem; margin-top: 4px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn { padding: 9px 10px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+    .btn-approve { background: var(--green); color: #052e16; }
+    .btn-hold { background: var(--red); color: #fff; }
+    .btn-override { background: var(--accent); color: #0f172a; }
+    .error { color: var(--red); font-size: 0.82rem; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Enterprise Pricing Exception Queue</h1>
+      <div class="sub">4D AI Fluency Framework &bull; Deterministic Guardrails + Policy-Grounded Triage + RVF Witness Chain</div>
+    </div>
+    <span id="chainBadge" class="badge AUTO_APPROVE">Checking Chain...</span>
+  </header>
+
+  <div class="container">
+    <div class="kpis">
+      <div class="kpi"><div class="label">Total Exceptions</div><div class="value" id="kpiTotal">-</div></div>
+      <div class="kpi"><div class="label">Auto-Cleared</div><div class="value" id="kpiAuto">-</div></div>
+      <div class="kpi"><div class="label">Margin at Risk</div><div class="value" id="kpiMargin">-</div></div>
+      <div class="kpi"><div class="label">Supplier Holds</div><div class="value" id="kpiHolds">-</div></div>
+      <div class="kpi"><div class="label">Audit Entries</div><div class="value" id="kpiEntries">-</div></div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="active" data-filter="ALL">All</button>
+      <button data-filter="PENDING_REVIEW">Pending Review</button>
+      <button data-filter="AUTO_APPROVE">Auto-Cleared</button>
+      <button data-filter="HOLD_SUPPLIER_REVIEW">Supplier Hold</button>
+      <button data-filter="ESCALATE_ANALYST">Escalate Analyst</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Region</th>
+            <th>Trigger</th>
+            <th>Risk</th>
+            <th>Routing</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="queueBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div>
+          <h2 id="dSku">-</h2>
+          <div id="dMeta" style="color: var(--muted); font-size: 0.82rem; margin-top: 2px;"></div>
+        </div>
+        <button class="close-btn" id="closeDrawer">&times;</button>
+      </div>
+
+      <div class="card">
+        <h3>Deterministic Math (Layer 1)</h3>
+        <div class="grid-2" id="dMath"></div>
+      </div>
+
+      <div class="card">
+        <h3>Policy-Grounded Rationale (Layer 2)</h3>
+        <div id="dPolicies" style="margin-bottom: 6px;"></div>
+        <p class="rationale" id="dRationale"></p>
+      </div>
+
+      <div class="card">
+        <h3>Human-in-the-Loop Action (Layer 3 Audit)</h3>
+        <label style="font-size: 0.78rem; color: var(--muted);">Reason Code (mandatory for OVERRIDE)</label>
+        <select id="reasonCode">
+          <option value="">-- Select reason code --</option>
+          <option value="COMPETITIVE_MATCH">COMPETITIVE_MATCH</option>
+          <option value="STRATEGIC_DEAL">STRATEGIC_DEAL</option>
+          <option value="BAD_COST_FEED">BAD_COST_FEED</option>
+          <option value="POLICY_EXCEPTION_APPROVED">POLICY_EXCEPTION_APPROVED</option>
+        </select>
+        <div class="actions">
+          <button class="btn btn-approve" onclick="submitDecision('APPROVE')">Approve</button>
+          <button class="btn btn-hold" onclick="submitDecision('HOLD')">Hold</button>
+          <button class="btn btn-override" onclick="submitDecision('OVERRIDE')">Override</button>
+        </div>
+        <div class="error" id="dError"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allItems = [];
+    let currentFilter = 'ALL';
+    let selectedItem = null;
+
+    function calcMargin(cost, list) {
+      return list > 0 ? (((list - cost) / list) * 100).toFixed(2) : '0.00';
+    }
+
+    async function loadQueue() {
+      const res = await fetch('/api/queue');
+      const data = await res.json();
+      allItems = data.items;
+
+      document.getElementById('kpiTotal').textContent = data.kpis.total;
+      document.getElementById('kpiAuto').textContent = `${data.kpis.auto_approved} (${data.kpis.auto_cleared_pct}%)`;
+      document.getElementById('kpiMargin').textContent = `$${Number(data.kpis.margin_at_risk).toLocaleString()}`;
+      document.getElementById('kpiHolds').textContent = data.kpis.holds;
+      document.getElementById('kpiEntries').textContent = data.kpis.audit_entries;
+
+      const cb = document.getElementById('chainBadge');
+      cb.textContent = data.kpis.chain_verified ? 'RVF CHAIN VERIFIED (100%)' : 'CHAIN TAMPERED';
+      cb.className = `badge ${data.kpis.chain_verified ? 'AUTO_APPROVE' : 'HOLD'}`;
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('queueBody');
+      const filtered = allItems.filter(it => {
+        if (currentFilter === 'ALL') return true;
+        if (currentFilter === 'PENDING_REVIEW') return it.status === 'PENDING_REVIEW';
+        return it.decision.routing === currentFilter;
+      });
+
+      tbody.innerHTML = filtered.map(it => `
+        <tr onclick="openDrawer('${it.input.sku_id}')">
+          <td><strong>${it.input.sku_id}</strong></td>
+          <td>${it.input.part_category}</td>
+          <td>${it.input.region}</td>
+          <td>${it.input.exception_trigger}</td>
+          <td><span class="badge ${it.decision.risk_level}">${it.decision.risk_level}</span></td>
+          <td><span class="badge ${it.decision.routing}">${it.decision.routing}</span></td>
+          <td><span class="badge ${it.status}">${it.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function openDrawer(skuId) {
+      selectedItem = allItems.find(it => it.input.sku_id === skuId);
+      if (!selectedItem) return;
+      const { input, decision } = selectedItem;
+      document.getElementById('dSku').textContent = input.sku_id;
+      document.getElementById('dMeta').textContent = `${input.part_category} • ${input.region} • ${input.dealer_tier}`;
+      document.getElementById('dMath').innerHTML = `
+        <div><span style="color:var(--muted)">Unit Cost:</span> $${input.unit_cost.toFixed(2)}</div>
+        <div><span style="color:var(--muted)">Proposed List:</span> $${input.proposed_list_price.toFixed(2)}</div>
+        <div><span style="color:var(--muted)">Net Margin:</span> <strong>${calcMargin(input.unit_cost, input.proposed_list_price)}%</strong></div>
+        <div><span style="color:var(--muted)">Target Margin:</span> ${input.target_margin_pct.toFixed(2)}%</div>
+        <div><span style="color:var(--muted)">Cost Delta:</span> ${input.cost_delta_pct.toFixed(1)}%</div>
+        <div><span style="color:var(--muted)">Comp Gap:</span> ${input.competitor_index_gap === null ? 'NULL (NPI)' : input.competitor_index_gap.toFixed(1) + '%'}</div>
+      `;
+      document.getElementById('dPolicies').innerHTML = decision.policy_refs
+        .map(p => `<span class="badge OVERRIDE">${p}</span>`).join(' ');
+      document.getElementById('dRationale').textContent = decision.rationale;
+      document.getElementById('reasonCode').value = '';
+      document.getElementById('dError').textContent = '';
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    async function submitDecision(human_action) {
+      if (!selectedItem) return;
+      const reason_code = document.getElementById('reasonCode').value;
+      const errEl = document.getElementById('dError');
+      errEl.textContent = '';
+
+      const res = await fetch('/api/decision', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sku_id: selectedItem.input.sku_id,
+          human_action,
+          reason_code: reason_code || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.error || 'Action rejected.';
+        return;
+      }
+      document.getElementById('overlay').classList.remove('open');
+      await loadQueue();
+    }
+
+    document.getElementById('closeDrawer').onclick = () => document.getElementById('overlay').classList.remove('open');
+    document.getElementById('overlay').onclick = (e) => {
+      if (e.target.id === 'overlay') document.getElementById('overlay').classList.remove('open');
+    };
+    document.querySelectorAll('#filters button').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTable();
+      };
+    });
+
+    loadQueue();
+  </script>
+</body>
+</html>
