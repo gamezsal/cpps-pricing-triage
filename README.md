@@ -1,102 +1,155 @@
-# PPS AI Pricing Exception & Margin-Guardrail Triage Agent
+# Enterprise Pricing Exception Triage
 
-A governance-first proof-of-concept (PoC) demonstrating how Parts Pricing System (PPS)launch—can evolve from a flat manual exception queue into an **auditable, AI-assisted pricing triage workflow**.
+A deterministic-first pricing exception triage pipeline built around the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*). It evaluates incoming SKU pricing exceptions against pricing guardrail policies (`POL-01` through `POL-05`), synthesizes policy-grounded rationales, and seals every decision in a tamper-evident SHA-256 witness chain.
 
-Built on **TypeScript**, **Zod**, **RuvStack** (`ruvector`, `@ruvector/rvf`), and the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*).
+![Enterprise Pricing Exception Architecture](./architecture-v2.jpeg)
 
 ---
 
-## The 4D AI Fluency Framework in Practice
+## Live PoC Results (50-SKU Golden Dataset)
 
-Rather than treating AI as a black box, every file in this PoC maps directly to one of the four pillars of the **4D Framework** and is verified by **`tests/prdqa.test.ts`** (`8/8` passing):
+Executed via `npx tsx src/index.ts` against `data/synthetic_pricing_exceptions.csv`:
 
-| 4D Pillar | Architectural Role | Implementation | Verified By |
-| :--- | :--- | :--- | :--- |
-| **Delegation** | Separates deterministic math & hard policy circuit-breakers from probabilistic AI | `src/engine/guardrails.ts` (`calculateNetMarginPct`, `GPP-POL-01`–`05` precedence) | `DEL-01`, `DEL-02`, `DEL-03` |
-| **Description** | Enforces strict input/output contracts so no LLM can invent fields or policy IDs | Zod schemas (`PricingExceptionSchema`, `TriageDecisionSchema`) + 50-SKU golden dataset | `DES-01` |
-| **Discernment** | Defends against prompt injection and escalates missing-benchmark edge cases | Numeric-only rule gating + `null` competitor index check (`GPP-POL-04`) | `DSC-01`, `DSC-02` |
-| **Diligence** | Seals every decision in a tamper-evident audit trail with mandatory override reasons | `src/audit/rvf_logger.ts` (`RvfWitnessLogger` SHA-256 chain + `OverrideReasonCodeSchema`) | `DIL-01`, `DIL-02`, `DIL-03` |
----
-
-## 50-SKU Golden Dataset Results
-
-Running `npx tsx src/index.ts` against `data/synthetic_cpps_exceptions.csv` produces:
-
-| Metric | Value |
+| Metric | Result |
 | :--- | :--- |
 | **Total SKUs Processed** | `50` |
-| **Auto-Approved (`AUTO_APPROVE`)** | `20` (`40.0%`) |
-| **Held for Supplier Review (`HOLD_SUPPLIER_REVIEW`)** | `10` (`20.0%`) |
-| **Escalated to Analyst (`ESCALATE_ANALYST`)** | `20` (`40.0%`) |
-| **Gross Margin at Risk Surfaced** | `$14,794.15` |
-| **RVF Witness Chain Integrity** | `VERIFIED (100%)` |
+| **AUTO_APPROVE** | `20` (`40.0%`) |
+| **HOLD_SUPPLIER_REVIEW** | `10` (`20.0%`) |
+| **ESCALATE_ANALYST** | `20` (`40.0%`) |
+| **Margin at Risk (Gross)** | `$14,794.15` |
+| **RVF Witness Chain** | `VERIFIED (100%)` |
+| **PRDQA Tests (Vitest)** | `9/9 passing` |
 
 ---
 
-## Architecture Overview
-
-![CPPS AI Pricing Exception & Margin-Guardrail Triage Architecture](docs/architecture.jpeg)
-
-1. **Data Ingestion Layer:** Simulated Helios / Snowflake pricing feed (`50-SKU` golden dataset spanning `$12.60` O-rings to `$3,850` injector assemblies across `NA`, `EMEA`, and `APAC`).
-2. **Layer 1 — Deterministic Guardrails (Delegation):** TypeScript math and hard circuit-breakers (`src/engine/guardrails.ts`) run *before* any LLM call. Evaluates `GPP-POL-01`–`05` in strict severity precedence and ignores free-text prompt injection inside `exception_trigger`.
-3. **Layer 2 — Policy-Grounded AI Triage (Description & Discernment):** Enforces strict Zod contracts (`TriageDecisionSchema`), grounds rationales strictly in approved GPP policies, and routes low-confidence / missing-benchmark SKUs to human review.
-4. **Layer 3 — Immutable Audit & Execution (Diligence):** `RvfWitnessLogger` (`src/audit/rvf_logger.ts`) seals every decision into a SHA-256 hash-chained append-only log (`data/rvf_witness_chain.jsonl`). Human overrides mandate a structured reason code (`COMPETITIVE_MATCH`, `STRATEGIC_DEAL`, `BAD_COST_FEED`, `POLICY_EXCEPTION_APPROVED`).
-
----
-
-## Project Structure
-
-```text
-cpps-pricing-triage/
-├── data/
-│   ├── golden_labels.csv             # Ground-truth routing & policy IDs (50 SKUs)
-│   ├── gpp_policies.json             # Authoritative GPP-POL-01..05 policy corpus
-│   └── synthetic_cpps_exceptions.csv # Synthetic CPPS pricing exception feed
-├── src/
-│   ├── audit/
-│   │   └── rvf_logger.ts             # Layer 3: SHA-256 hash-chained RVF witness logger
-│   ├── engine/
-│   │   ├── guardrails.ts             # Layer 1: Deterministic math & policy circuit-breakers
-│   │   └── triage_agent.ts           # Layer 2: Policy-grounded rationale synthesis
-│   └── index.ts                      # End-to-end 50-SKU pipeline runner & KPI summary
-└── tests/
-    └── prdqa.test.ts                 # 9/9 Vitest checks mapped to 4D pillars
-
----
 ## Demo Scenarios & Video Walkthroughs
 
-Run the UI locally with `npx tsx src/server.ts` (`http://localhost:3000`), or watch each recorded scenario below:
+Run the single-screen Exception Queue UI locally with `npx tsx src/server.ts` (`http://localhost:3000`), or inspect each recorded scenario below:
 
 ### 1. Routine Noise Auto-Clearance (*Delegation*)
-Opens the 50-SKU queue and executive KPI strip (`40.0%` auto-cleared), filters by **Auto-Cleared**, and inspects a `GPP-POL-01` row (`cost_delta_pct <= 3%` within margin tolerance) showing deterministic math and a 2-sentence rationale.
+Opens the 50-SKU queue and executive KPI strip (`40.0%` auto-cleared), filters by **Auto-Cleared**, and inspects a `POL-01` row (`cost_delta_pct <= 3%` within margin tolerance) showing deterministic math and a 2-sentence rationale.
 
-<video src="./docs/demos/01-kpi-auto-clear.webm" controls width="100%">
-  <a href="./docs/demos/01-kpi-auto-clear.webm">Watch 01-kpi-auto-clear.webm</a>
-</video>
+**Video:** [Watch `01-kpi-auto-clear.webm`](./docs/demos/01-kpi-auto-clear.webm)
+
+---
 
 ### 2. Supplier Cost Spike Hold (*Delegation*)
-Filters by **Supplier Hold** and opens a `GPP-POL-02` row (`>15%` cost delta). Shows the `HIGH` risk badge and hard circuit-breaker forcing `HOLD_SUPPLIER_REVIEW` so anomalous cost spikes never auto-approve.
+Filters by **Supplier Hold** and opens a `POL-02` row (`>15%` cost delta). Shows the `HIGH` risk badge and hard circuit-breaker forcing `HOLD_SUPPLIER_REVIEW` so anomalous cost spikes never auto-approve.
 
-<video src="./docs/demos/02-supplier-cost-hold.webm" controls width="100%">
-  <a href="./docs/demos/02-supplier-cost-hold.webm">Watch 02-supplier-cost-hold.webm</a>
-</video>
+**Video:** [Watch `02-supplier-cost-hold.webm`](./docs/demos/02-supplier-cost-hold.webm)
+
+---
 
 ### 3. Missing Market Benchmark (*Discernment*)
-Filters by **Escalate Analyst** and opens a `GPP-POL-04` row with a `NULL (NPI)` competitor index gap. Fails safely to human review instead of fabricating a proxy price.
+Filters by **Escalate Analyst** and opens a `POL-04` row with a `NULL (NPI)` competitor index gap. Fails safely to human review instead of fabricating a proxy price.
 
-<video src="./docs/demos/03-missing-benchmark.webm" controls width="100%">
-  <a href="./docs/demos/03-missing-benchmark.webm">Watch 03-missing-benchmark.webm</a>
-</video>
+**Video:** [Watch `03-missing-benchmark.webm`](./docs/demos/03-missing-benchmark.webm)
+
+---
 
 ### 4. HITL Override Guardrail (*Diligence*)
 Attempts an **Override** with no reason code (blocked by validation), selects **`COMPETITIVE_MATCH`**, and submits. The decision seals into the SHA-256 RVF witness chain, **Audit Entries** increments, and the badge stays **`RVF CHAIN VERIFIED (100%)`**.
 
-<video src="./docs/demos/04-hitl-override-guardrail.webm" controls width="100%">
-  <a href="./docs/demos/04-hitl-override-guardrail.webm">Watch 04-hitl-override-guardrail.webm</a>
-</video>
+**Video:** [Watch `04-hitl-override-guardrail.webm`](./docs/demos/04-hitl-override-guardrail.webm)
 
-### Re-recording the Demos
-To regenerate all four videos automatically via Playwright while `npx tsx src/server.ts` is running:
+---
 
+## Architecture (Layers 1 → 3)
+
+```text
+Input SKU CSV
+  │
+  ├─► Layer 1: src/engine/guardrails.ts
+  │     Deterministic net margin math & hard policy circuit-breakers
+  │     Owns routing, risk_level, policy_refs, and human sign-off flag
+  │
+  ├─► Layer 2: src/engine/triage_agent.ts
+  │     Loads authoritative policy corpus from data/gpp_policies.json
+  │     Synthesizes a grounded 2-sentence rationale (Zod-validated)
+  │
+  └─► Layer 3: src/audit/rvf_logger.ts
+        Appends each decision to data/rvf_witness_chain.jsonl
+        SHA-256 hash-chained audit trail + mandatory OVERRIDE codes
+```
+
+---
+
+## The 4D AI Fluency Framework
+
+### Delegation
+Separates deterministic math and hard policy circuit-breakers from probabilistic AI.
+* **Module:** `src/engine/guardrails.ts` (`calculateNetMarginPct`, `POL-01`–`05` precedence)
+* **Verified by:** `DEL-01`, `DEL-02`, `DEL-03`
+
+### Description
+Enforces strict input/output contracts so no model can invent fields, alter routing, or fabricate policy IDs.
+* **Module:** Zod schemas (`PricingExceptionSchema`, `TriageDecisionSchema`) + `src/engine/triage_agent.ts`
+* **Verified by:** `DES-01`, `DES-02`
+
+### Discernment
+Defends against prompt injection and escalates missing-benchmark edge cases to a human reviewer.
+* **Module:** Numeric-only rule gating + `null` competitor index check (`POL-04`)
+* **Verified by:** `DSC-01`, `DSC-02`
+
+### Diligence
+Seals every decision in a tamper-evident audit trail with mandatory override reason codes.
+* **Module:** `src/audit/rvf_logger.ts` (`RvfWitnessLogger` SHA-256 chain + `OverrideReasonCodeSchema`)
+* **Verified by:** `DIL-01`, `DIL-02`, `DIL-03`
+
+---
+
+## Repository Structure
+
+```text
+pricing-triage/
+├── data/
+│   ├── gpp_policies.json                # Authoritative policy corpus
+│   ├── synthetic_pricing_exceptions.csv # 50-SKU synthetic golden feed
+│   └── golden_labels.csv                # Ground-truth routing & policies
+├── docs/
+│   └── demos/                           # Playwright recorded .webm demos
+├── public/
+│   └── index.html                       # Single-screen Exception Queue UI
+├── scripts/
+│   └── record_demos.ts                  # Automated Playwright demo recorder
+├── src/
+│   ├── engine/
+│   │   ├── guardrails.ts                # Layer 1: deterministic rules & Zod
+│   │   └── triage_agent.ts              # Layer 2: policy-grounded rationale
+│   ├── audit/
+│   │   └── rvf_logger.ts                # Layer 3: SHA-256 witness logger
+│   ├── index.ts                         # End-to-end 50-SKU CLI runner
+│   └── server.ts                        # Local HTTP server for Queue UI
+└── tests/
+    └── prdqa.test.ts                    # 9 PRDQA checks mapped to 4D
+```
+
+---
+
+## Quick Start & Demo
+
+### 1. Run the PRDQA Test Suite
+```bash
+npx vitest run
+```
+Expected: `9 passed (9)` across Delegation, Description, Discernment, and Diligence checks.
+
+### 2. Run the End-to-End 50-SKU Pipeline
+```bash
+npx tsx src/index.ts
+```
+Processes all 50 SKUs through Layers 1 → 2 → 3, prints the KPI summary, generates `data/rvf_witness_chain.jsonl` locally, and verifies SHA-256 chain integrity.
+
+### 3. Launch the Single-Screen Exception Queue UI
+```bash
+npx tsx src/server.ts
+```
+Open `http://localhost:3000` to filter the queue, inspect rationales, and test human `Approve` / `Hold` / `Override` actions.
+
+### 4. Re-record the Demo Videos (Optional)
+With the UI server running in a separate terminal:
 ```bash
 npx tsx scripts/record_demos.ts
+```
+
+*(Note: `data/rvf_witness_chain.jsonl` is gitignored by design so the repo stays clean and the witness chain can be regenerated live during demos.)*
