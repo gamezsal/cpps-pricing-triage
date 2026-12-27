@@ -2,7 +2,7 @@
 
 A deterministic-first pricing exception triage pipeline built around the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*). It evaluates incoming SKU pricing exceptions against pricing guardrail policies (`POL-01` through `POL-05`), synthesizes policy-grounded rationales, and seals every decision in a tamper-evident SHA-256 witness chain.
 
-![Enterprise Pricing Exception Architecture](./architecture-v2.jpeg)
+![Enterprise Pricing Exception Architecture](./architecture.jpeg)
 
 ---
 
@@ -29,28 +29,32 @@ Run the single-screen Exception Queue UI locally with `npx tsx src/server.ts` (`
 ### 1. Routine Noise Auto-Clearance (*Delegation*)
 Opens the 50-SKU queue and executive KPI strip (`40.0%` auto-cleared), filters by **Auto-Cleared**, and inspects a `POL-01` row (`cost_delta_pct <= 3%` within margin tolerance) showing deterministic math and a 2-sentence rationale.
 
-**Video:** [Watch `01-kpi-auto-clear.webm`](./docs/demos/01-kpi-auto-clear.webm)
+[01-kpi-auto-clear.webm](https://github.com/user-attachments/assets/cbb2a988-54ac-487d-b9a7-eab8331704cc)
+(./docs/demos/01-kpi-auto-clear.webm)
 
 ---
 
 ### 2. Supplier Cost Spike Hold (*Delegation*)
 Filters by **Supplier Hold** and opens a `POL-02` row (`>15%` cost delta). Shows the `HIGH` risk badge and hard circuit-breaker forcing `HOLD_SUPPLIER_REVIEW` so anomalous cost spikes never auto-approve.
 
-**Video:** [Watch `02-supplier-cost-hold.webm`](./docs/demos/02-supplier-cost-hold.webm)
+[02-supplier-cost-hold.webm](https://github.com/user-attachments/assets/976e6c0d-4b46-44d0-91e1-d9daf9ce6e69)
+(./docs/demos/02-supplier-cost-hold.webm)
 
 ---
 
 ### 3. Missing Market Benchmark (*Discernment*)
 Filters by **Escalate Analyst** and opens a `POL-04` row with a `NULL (NPI)` competitor index gap. Fails safely to human review instead of fabricating a proxy price.
 
-**Video:** [Watch `03-missing-benchmark.webm`](./docs/demos/03-missing-benchmark.webm)
+[03-missing-benchmark.webm](https://github.com/user-attachments/assets/f80e453e-8776-4446-ab16-5d5cbc8bffdd)
+(./docs/demos/03-missing-benchmark.webm)
 
 ---
 
 ### 4. HITL Override Guardrail (*Diligence*)
 Attempts an **Override** with no reason code (blocked by validation), selects **`COMPETITIVE_MATCH`**, and submits. The decision seals into the SHA-256 RVF witness chain, **Audit Entries** increments, and the badge stays **`RVF CHAIN VERIFIED (100%)`**.
 
-**Video:** [Watch `04-hitl-override-guardrail.webm`](./docs/demos/04-hitl-override-guardrail.webm)
+[04-hitl-override-guardrail.webm](https://github.com/user-attachments/assets/0107458c-dd43-4c82-a35b-3a62c0723efd)
+(./docs/demos/04-hitl-override-guardrail.webm)
 
 ---
 
