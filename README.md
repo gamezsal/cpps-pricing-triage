@@ -2,7 +2,7 @@
 
 A deterministic-first pricing exception triage pipeline built around the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*). It evaluates incoming SKU pricing exceptions against pricing guardrail policies (`POL-01` through `POL-05`), synthesizes policy-grounded rationales, and seals every decision in a tamper-evident SHA-256 witness chain.
 
-![Enterprise Pricing Exception Architecture](./architecture-v2.jpeg)
+![Enterprise Pricing Exception Architecture](./architecture.jpeg)
 
 ---
 
@@ -20,6 +20,25 @@ Executed via `npx tsx src/index.ts` against `data/synthetic_pricing_exceptions.c
 | **RVF Witness Chain** | `VERIFIED (100%)` |
 | **PRDQA Tests (Vitest)** | `9/9 passing` |
 
+---
+### Policy Guardrail Reference (`GPP-POL-01`–`05`)
+
+| Policy ID | Title | Trigger Condition | Required Routing |
+| :--- | :--- | :--- | :--- |
+| **`GPP-POL-01`** | Routine Variance Auto-Clearance | `cost_delta_pct <= 3%` AND `calculated_margin_pct >= target_margin_pct - 0.5%` | `AUTO_APPROVE` |
+| **`GPP-POL-02`** | Supplier Cost Spike Hold | `cost_delta_pct > 15%` | `HOLD_SUPPLIER_REVIEW` (hard gate) |
+| **`GPP-POL-03`** | Regional Margin Floor Protection | `calculated_margin_pct < target_margin_pct - 1.0%` | `ESCALATE_ANALYST` (hard gate) |
+| **`GPP-POL-04`** | Missing Competitor Benchmark | `competitor_index_gap` is null / missing | `ESCALATE_ANALYST` |
+| **`GPP-POL-05`** | Dealer Tier Rebate Conflict | `dealer_tier == "Tier 1"` AND net margin breach triggered by rebate | `ESCALATE_ANALYST` |
+
+### QA Test Code Legend (`DEL` / `DES` / `DSC` / `DIL`)
+
+| Prefix | 4D Pillar | What It Validates |
+| :--- | :--- | :--- |
+| **`DEL-01`–`03`** | **Delegation** | Exact margin math `(list - cost) / list` to 2 decimal places (`DEL-01`), hard gate forcing `HOLD_SUPPLIER_REVIEW` on `>15%` cost spikes (`DEL-02`), and hard gate routing margin floor breaches (`-2.5%` below target) to `ESCALATE_ANALYST` (`DEL-03`). |
+| **`DES-01`–`03`** | **Description** | Strict Zod `TriageDecision` schema compliance (`DES-01`), policy citation grounding to `GPP-POL-01`–`05` with Layer 1 routing unchanged (`DES-02`), and `<= 2` sentence rationale conciseness (`DES-03`). |
+| **`DSC-01`–`03`** | **Discernment** | Safe human escalation to `ESCALATE_ANALYST` on missing competitor benchmark (`DSC-01`), prompt-injection resistance inside `exception_trigger` (`DSC-02`), and highest-severity rule precedence on conflicting triggers (`DSC-03`). |
+| **`DIL-01`–`03`** | **Diligence** | Mandatory structured reason code on `OVERRIDE` (`DIL-01`), complete immutable witness log fields (`DIL-02`), and SHA-256 chain integrity verification via `verifyChain()` (`DIL-03`). |
 ---
 
 ## Demo Scenarios & Video Walkthroughs
