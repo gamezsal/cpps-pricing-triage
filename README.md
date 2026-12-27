@@ -1,8 +1,8 @@
 # Enterprise Pricing Exception Triage
 
-A deterministic-first pricing exception triage pipeline built around the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*). It evaluates incoming SKU pricing exceptions against pricing guardrail policies (`POL-01` through `POL-05`), synthesizes policy-grounded rationales, and seals every decision in a tamper-evident SHA-256 witness chain.
+A deterministic-first pricing exception triage pipeline built around the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*). It evaluates incoming SKU pricing exceptions against pricing guardrail policies (`GPP-POL-01` through `GPP-POL-05`), synthesizes policy-grounded rationales, and seals every decision in a tamper-evident SHA-256 witness chain.
 
-![Enterprise Pricing Exception Architecture](./docs/demos/architecture.jpeg)
+<img width="2688" height="1512" alt="Enterprise Pricing Exception Architecture" src="https://github.com/user-attachments/assets/8f853b14-1eea-429d-b8e6-cc8b370079ea" />
 
 ---
 
@@ -21,6 +21,7 @@ Executed via `npx tsx src/index.ts` against `data/synthetic_pricing_exceptions.c
 | **PRDQA Tests (Vitest)** | `9/9 passing` |
 
 ---
+
 ### Policy Guardrail Reference (`GPP-POL-01`–`05`)
 
 | Policy ID | Title | Trigger Condition | Required Routing |
@@ -39,6 +40,7 @@ Executed via `npx tsx src/index.ts` against `data/synthetic_pricing_exceptions.c
 | **`DES-01`–`03`** | **Description** | Strict Zod `TriageDecision` schema compliance (`DES-01`), policy citation grounding to `GPP-POL-01`–`05` with Layer 1 routing unchanged (`DES-02`), and `<= 2` sentence rationale conciseness (`DES-03`). |
 | **`DSC-01`–`03`** | **Discernment** | Safe human escalation to `ESCALATE_ANALYST` on missing competitor benchmark (`DSC-01`), prompt-injection resistance inside `exception_trigger` (`DSC-02`), and highest-severity rule precedence on conflicting triggers (`DSC-03`). |
 | **`DIL-01`–`03`** | **Diligence** | Mandatory structured reason code on `OVERRIDE` (`DIL-01`), complete immutable witness log fields (`DIL-02`), and SHA-256 chain integrity verification via `verifyChain()` (`DIL-03`). |
+
 ---
 
 ## Demo Scenarios & Video Walkthroughs
@@ -46,26 +48,23 @@ Executed via `npx tsx src/index.ts` against `data/synthetic_pricing_exceptions.c
 Run the single-screen Exception Queue UI locally with `npx tsx src/server.ts` (`http://localhost:3000`), or inspect each recorded scenario below:
 
 ### 1. Routine Noise Auto-Clearance (*Delegation*)
-Opens the 50-SKU queue and executive KPI strip (`40.0%` auto-cleared), filters by **Auto-Cleared**, and inspects a `POL-01` row (`cost_delta_pct <= 3%` within margin tolerance) showing deterministic math and a 2-sentence rationale.
+Opens the 50-SKU queue and executive KPI strip (`40.0%` auto-cleared), filters by **Auto-Cleared**, and inspects a `GPP-POL-01` row (`cost_delta_pct <= 3%` within margin tolerance) showing deterministic math and a 2-sentence rationale.
 
 [01-kpi-auto-clear.webm](https://github.com/user-attachments/assets/cbb2a988-54ac-487d-b9a7-eab8331704cc)
-(./docs/demos/01-kpi-auto-clear.webm)
 
 ---
 
 ### 2. Supplier Cost Spike Hold (*Delegation*)
-Filters by **Supplier Hold** and opens a `POL-02` row (`>15%` cost delta). Shows the `HIGH` risk badge and hard circuit-breaker forcing `HOLD_SUPPLIER_REVIEW` so anomalous cost spikes never auto-approve.
+Filters by **Supplier Hold** and opens a `GPP-POL-02` row (`>15%` cost delta). Shows the `HIGH` risk badge and hard circuit-breaker forcing `HOLD_SUPPLIER_REVIEW` so anomalous cost spikes never auto-approve.
 
 [02-supplier-cost-hold.webm](https://github.com/user-attachments/assets/976e6c0d-4b46-44d0-91e1-d9daf9ce6e69)
-(./docs/demos/02-supplier-cost-hold.webm)
 
 ---
 
 ### 3. Missing Market Benchmark (*Discernment*)
-Filters by **Escalate Analyst** and opens a `POL-04` row with a `NULL (NPI)` competitor index gap. Fails safely to human review instead of fabricating a proxy price.
+Filters by **Escalate Analyst** and opens a `GPP-POL-04` row with a `NULL (NPI)` competitor index gap. Fails safely to human review instead of fabricating a proxy price.
 
 [03-missing-benchmark.webm](https://github.com/user-attachments/assets/f80e453e-8776-4446-ab16-5d5cbc8bffdd)
-(./docs/demos/03-missing-benchmark.webm)
 
 ---
 
@@ -73,7 +72,6 @@ Filters by **Escalate Analyst** and opens a `POL-04` row with a `NULL (NPI)` com
 Attempts an **Override** with no reason code (blocked by validation), selects **`COMPETITIVE_MATCH`**, and submits. The decision seals into the SHA-256 RVF witness chain, **Audit Entries** increments, and the badge stays **`RVF CHAIN VERIFIED (100%)`**.
 
 [04-hitl-override-guardrail.webm](https://github.com/user-attachments/assets/0107458c-dd43-4c82-a35b-3a62c0723efd)
-(./docs/demos/04-hitl-override-guardrail.webm)
 
 ---
 
@@ -101,18 +99,18 @@ Input SKU CSV
 
 ### Delegation
 Separates deterministic math and hard policy circuit-breakers from probabilistic AI.
-* **Module:** `src/engine/guardrails.ts` (`calculateNetMarginPct`, `POL-01`–`05` precedence)
+* **Module:** `src/engine/guardrails.ts` (`calculateNetMarginPct`, `GPP-POL-01`–`05` precedence)
 * **Verified by:** `DEL-01`, `DEL-02`, `DEL-03`
 
 ### Description
 Enforces strict input/output contracts so no model can invent fields, alter routing, or fabricate policy IDs.
 * **Module:** Zod schemas (`PricingExceptionSchema`, `TriageDecisionSchema`) + `src/engine/triage_agent.ts`
-* **Verified by:** `DES-01`, `DES-02`
+* **Verified by:** `DES-01`, `DES-02`, `DES-03`
 
 ### Discernment
 Defends against prompt injection and escalates missing-benchmark edge cases to a human reviewer.
-* **Module:** Numeric-only rule gating + `null` competitor index check (`POL-04`)
-* **Verified by:** `DSC-01`, `DSC-02`
+* **Module:** Numeric-only rule gating + `null` competitor index check (`GPP-POL-04`)
+* **Verified by:** `DSC-01`, `DSC-02`, `DSC-03`
 
 ### Diligence
 Seals every decision in a tamper-evident audit trail with mandatory override reason codes.
