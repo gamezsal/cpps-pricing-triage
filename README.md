@@ -2,13 +2,7 @@
 
 A deterministic-first pricing exception triage pipeline built around the **4D AI Fluency Framework** (*Delegation, Description, Discernment, Diligence*). It evaluates incoming SKU pricing exceptions against pricing guardrail policies (`POL-01` through `POL-05`), synthesizes policy-grounded rationales, and seals every decision in a tamper-evident SHA-256 witness chain.
 
-<<<<<<< HEAD
 ![Enterprise Pricing Exception Architecture](./architecture.jpeg)
-=======
-![Enterprise Pricing Exception Architecture]
-<img width="2688" height="1512" alt="architecture" src="https://github.com/user-attachments/assets/8f853b14-1eea-429d-b8e6-cc8b370079ea" />
-(./architecture.jpeg)
->>>>>>> f98bdcfe462c8d322b71ffe7aa0e54684d8a4c19
 
 ---
 
