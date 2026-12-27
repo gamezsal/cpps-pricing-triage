@@ -149,6 +149,16 @@ pricing-triage/
 
 ## Quick Start & Demo
 
+# Optional — only required if enabling live Gemini API rationale generation
+GEMINI_API_KEY=
+MODEL_NAME=gemini-3.5-flash-lite
+
+# Local audit witness chain output (gitignored by default)
+RVF_LOG_PATH=data/rvf_witness_chain.jsonl
+
+# Default human reviewer email recorded on UI decisions
+REVIEWER_ID=analyst@enterprise.local
+
 ### 1. Run the PRDQA Test Suite
 ```bash
 npx vitest run
@@ -174,3 +184,5 @@ npx tsx scripts/record_demos.ts
 ```
 
 *(Note: `data/rvf_witness_chain.jsonl` is gitignored by design so the repo stays clean and the witness chain can be regenerated live during demos.)*
+
+*(No `.env` or API key is required to run the PoC—Layer 2 runs in offline policy-grounded mode out of the box. Copy `.env.example` to `.env` only if you want to enable a live LLM adapter or customize `RVF_LOG_PATH` / `REVIEWER_ID`.)*
